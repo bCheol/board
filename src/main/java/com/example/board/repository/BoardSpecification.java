@@ -18,12 +18,12 @@ public final class BoardSpecification {
             if ("title".equals(searchType)) {
                 return cb.like(root.get("title"), pattern);
             }
-            if ("body".equals(searchType)) {
-                return cb.like(root.get("body"), pattern);
+            if ("contents".equals(searchType)) {
+                return cb.like(root.get("contents"), pattern);
             }
             return cb.or(
                     cb.like(root.get("title"), pattern),
-                    cb.like(root.get("body"), pattern)
+                    cb.like(root.get("contents"), pattern)
             );
         };
     }

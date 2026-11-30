@@ -92,8 +92,9 @@ public class BoardController {
         }
 
         String title = param.get("title");
-        String body = param.get("body");
-        if (title == null || title.trim().equals("") || body == null || body.trim().equals("")) {
+        String contents = param.get("contents");
+
+        if (title == null || title.trim().equals("") || contents == null) {
             ra.addFlashAttribute("message", "입력 값을 확인해주세요.");
             return "redirect:/board/write";
         }
@@ -101,20 +102,16 @@ public class BoardController {
             ra.addFlashAttribute("message", "제목은 35자까지 가능합니다.");
             return "redirect:/board/write";
         }
-        if (100 < body.length()) {
-            ra.addFlashAttribute("message", "내용은 100자까지 가능합니다.");
-            return "redirect:/board/write";
-        }
 
         int boardNum;
         try {
-            boardNum = boardService.write(title, body, accountUserDetails.getUsername());
+            boardNum = boardService.write(title, contents, accountUserDetails.getUsername());
             if (schedulerService.runningScheduler())
                 boardService.cacheWriteAndUpdate("write",Map.of("boardNum", boardNum, "title", title, "nickName", accountUserDetails.getNickName()));
         } catch (Exception e) {
             log.error("/board/write", e);
             ra.addFlashAttribute("message", "등록에 실패했습니다.");
-            ra.addFlashAttribute("board", Map.of("title", title, "body", body));
+            ra.addFlashAttribute("board", Map.of("title", title, "contents", contents));
             return "redirect:/board/write";
         }
 
@@ -142,7 +139,7 @@ public class BoardController {
 
         if (model.getAttribute("title") != null) {
             boardEntity.setTitle((String) model.getAttribute("title"));
-            boardEntity.setBody((String) model.getAttribute("body"));
+            boardEntity.setContents((String) model.getAttribute("contents"));
         }
 
         model.addAttribute("board", boardEntity);
@@ -156,9 +153,11 @@ public class BoardController {
         if (accountUserDetails == null) {
             return "redirect:/account/login";
         }
+
         String title = param.get("title");
-        String body = param.get("body");
-        if (title == null || title.trim().isBlank() || body == null || body.trim().isBlank()) {
+        String contents = param.get("contents");
+
+        if (title == null || title.trim().isBlank() || contents == null) {
             ra.addFlashAttribute("message", "입력 값을 확인해주세요.");
             return "redirect:/board/edit/"+boardNum;
         }
@@ -166,14 +165,10 @@ public class BoardController {
             ra.addFlashAttribute("message", "제목은 35자까지 가능합니다.");
             return "redirect:/board/edit/"+boardNum;
         }
-        if (100 < body.length()) {
-            ra.addFlashAttribute("message", "내용은 100자까지 가능합니다.");
-            return "redirect:/board/edit/"+boardNum;
-        }
 
         int success = 0;
         try {
-            success = boardService.update(boardNum, accountUserDetails.getUsername(), title, body);
+            success = boardService.update(boardNum, accountUserDetails.getUsername(), title, contents);
             if (success == 1) {
                 if (schedulerService.runningScheduler())
                     boardService.cacheModifyAndDelete("modify", Map.of("boardNum", boardNum, "title", title));
@@ -182,7 +177,7 @@ public class BoardController {
             log.error("/board/edit/{boardNum}/update", e);
             ra.addFlashAttribute("message", "수정에 실패했습니다.");
             ra.addFlashAttribute("title", title);
-            ra.addFlashAttribute("body", body);
+            ra.addFlashAttribute("contents", contents);
             return "redirect:/board/edit/" + boardNum;
         }
 

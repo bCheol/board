@@ -84,15 +84,15 @@ import java.util.concurrent.CopyOnWriteArrayList;
     }
 
     @Transactional(rollbackFor = Exception.class)
-    public int write(String title, String body, String writer) {
+    public int write(String title, String contents, String writer) {
 
-        BoardEntity boardEntity = new BoardEntity(title, body, writer);
+        BoardEntity boardEntity = new BoardEntity(title, contents, writer);
         boardRepository.save(boardEntity);
         return boardEntity.getNum();
     }
 
     @Transactional(rollbackFor = Exception.class)
-    public int update(int boardNum, String accountId, String title, String body) {
+    public int update(int boardNum, String accountId, String title, String contents) {
         BoardEntity boardEntity = boardRepository.findById(boardNum).orElse(null);
         if (boardEntity == null)
             return 0;
@@ -100,7 +100,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
             return -1;
 
         boardEntity.setTitle(title);
-        boardEntity.setBody(body);
+        boardEntity.setContents(contents);
         boardEntity.setUpdateTm(LocalDateTime.now());
         return 1;
     }

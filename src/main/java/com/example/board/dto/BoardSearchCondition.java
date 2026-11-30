@@ -17,7 +17,7 @@ public class BoardSearchCondition {
     public String getSearchType() {
         if ("title".equals(searchType))
             return this.searchType;
-        if ("body".equals(searchType))
+        if ("contents".equals(searchType))
             return this.searchType;
 
         return "all";

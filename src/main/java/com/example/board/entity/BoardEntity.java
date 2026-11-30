@@ -26,8 +26,8 @@ public class BoardEntity {
     @Column(name = "title")
     private String title;
 
-    @Column(name = "body")
-    private String body;
+    @Column(name = "contents")
+    private String contents;
 
     @Column(name = "account_id")
     private String accountId;
@@ -51,9 +51,9 @@ public class BoardEntity {
     @Transient
     private String tempWriter;
 
-    public BoardEntity(String title, String body, String accountId) {
+    public BoardEntity(String title, String contents, String accountId) {
         this.title = title;
-        this.body = body;
+        this.contents = contents;
         this.accountId = accountId;
     }
 

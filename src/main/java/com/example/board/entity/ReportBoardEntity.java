@@ -64,8 +64,8 @@ public class ReportBoardEntity {
         return (boardEntity == null) ? null : boardEntity.getTitle();
     }
 
-    public String getBoardBody() {
-        return (boardEntity == null) ? null : boardEntity.getBody();
+    public String getBoardContents() {
+        return (boardEntity == null) ? null : boardEntity.getContents();
     }
 
     public String getBoardAccountId() {

@@ -1,6 +1,11 @@
 (function () {
     "use strict";
 
+    const quill = new Quill('#editor', {
+        readOnly: true
+    });
+    quill.setContents(data);
+
     function csrfHeader() {
         var token = document.querySelector('meta[name="_csrf"]').content;
         var headerName = document.querySelector('meta[name="_csrf_header"]').content;

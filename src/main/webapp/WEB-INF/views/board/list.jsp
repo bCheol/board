@@ -18,7 +18,7 @@
         <select name="searchType" class="input-search-type">
             <option value="all" ${cond.searchType == 'all' ? 'selected' : ''}>제목+내용</option>
             <option value="title" ${cond.searchType == 'title' ? 'selected' : ''}>제목</option>
-            <option value="body" ${cond.searchType == 'body' ? 'selected' : ''}>내용</option>
+            <option value="contents" ${cond.searchType == 'contents' ? 'selected' : ''}>내용</option>
         </select>
         <input type="text" name="keyword" class="input-keyword" placeholder="검색어를 입력하세요" value="${fn:escapeXml(cond.keyword)}">
         <button type="submit" class="btn btn-secondary">검색</button>

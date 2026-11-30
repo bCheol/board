@@ -25,14 +25,16 @@
 
         var titleEl = document.getElementById("report-board-title");
         var writerEl = document.getElementById("report-board-writer");
-        var bodyEl = document.getElementById("report-board-body");
         var closeBtn = document.getElementById("report-board-close-btn");
 
         triggers.forEach(function (btn) {
             btn.addEventListener("click", function () {
                 titleEl.textContent = btn.dataset.boardTitle || "";
                 writerEl.textContent = btn.dataset.boardWriter || "";
-                bodyEl.textContent = btn.dataset.boardBody || "";
+                const quill = new Quill('#editor', {
+                    readOnly: true
+                });
+                quill.setContents(JSON.parse(btn.dataset.boardContents));
                 overlay.classList.add("active");
             });
         });

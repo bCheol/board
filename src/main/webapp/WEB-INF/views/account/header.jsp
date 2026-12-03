@@ -9,7 +9,7 @@
     <meta name="_csrf_header" content="${_csrf.headerName}">
 
     <title><c:out value="${pageTitle}" default="게시판" /></title>
-    <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/css/board.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/css/common.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/css/account.css">
 </head>
 <body>

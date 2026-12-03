@@ -28,10 +28,15 @@
         var valueInput = document.getElementById("edit-value");
         var valueLabel = document.getElementById("edit-value-label");
         var modalTitle = document.getElementById("edit-modal-title");
-        var valueErrorSpan = document.getElementById("edit-value-error");
+        var valueInfoSpan = document.getElementById("edit-value-info");
 
-        function showInfoText(text) {
-            valueErrorSpan.textContent = text;
+//        function showInfoText(text) {
+//            valueErrorSpan.textContent = text;
+//        }
+
+        function showInfoText(text, ok) {
+            valueInfoSpan.textContent = text;
+            valueInfoSpan.className = "field-hint " + (ok ? "field-hint-ok" : "field-hint-error");
         }
 
         /** 비밀번호 */
@@ -81,7 +86,7 @@
                     showPasswordError("");
                 }
                 nickChecked = false;
-                showInfoText("");
+                showInfoText("", nickChecked);
                 nickCheckBtn.style.display = field === "nickName" ? "" : "none";
 
                 overlay.classList.add("active");
@@ -96,7 +101,7 @@
         }
 
         valueInput.addEventListener("input", function () {
-            showInfoText("");
+            showInfoText("", false);
             if (fieldInput.value === "nickName") {
                 nickChecked = false;
             }
@@ -105,11 +110,11 @@
         nickCheckBtn.addEventListener("click", function () {
             var rawNickName = valueInput.value;
             if (!rawNickName) {
-                showInfoText("닉네임을 입력하세요.")
+                showInfoText("닉네임을 입력하세요.", false);
                 return;
             }
             if (/\s/.test(rawNickName)) {
-                showInfoText("닉네임에 공백이 존재할 수 없습니다.")
+                showInfoText("닉네임에 공백이 존재할 수 없습니다.", false);
                 return;
             }
             fetch("/account/check-nickname?nickName=" + encodeURIComponent(rawNickName))
@@ -121,7 +126,7 @@
                 })
                 .catch(function () {
                     nickChecked = false;
-                    showInfoText("다시 시도해 주세요.");
+                    showInfoText("다시 시도해 주세요.", false);
                 });
         });
 
@@ -158,30 +163,30 @@
             }
 
             var value = valueInput.value;
-            showInfoText("");
+            showInfoText("", false);
 
             var spaceCheckLabels = { name: "이름", phone: "전화번호" };
 
             if (spaceCheckLabels[field] && /\s/.test(value)) {
-                showInfoText(spaceCheckLabels[field] + "에 공백이 존재할 수 없습니다.");
+                showInfoText(spaceCheckLabels[field] + "에 공백이 존재할 수 없습니다.", false);
                 e.preventDefault();
                 return;
             }
 
             if (field === "nickName" && !nickChecked) {
-                showInfoText("닉네임 중복확인을 해주세요.");
+                showInfoText("닉네임 중복확인을 해주세요.", false);
                 e.preventDefault();
                 return;
             }
 
             if (field === "phone" && !/^\d+$/.test(value)) {
-                showInfoText("전화번호는 숫자로만 입력하세요.");
+                showInfoText("전화번호는 숫자로만 입력하세요.", false);
                 e.preventDefault();
                 return;
             }
 
             if (field === "phone" && !(value.length == 11)) {
-                showInfoText("전화번호 입력정보를 확인해주세요.");
+                showInfoText("전화번호 입력정보를 확인해주세요.", false);
                 e.preventDefault();
                 return;
             }

@@ -2,7 +2,7 @@
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
 <c:set var="pageTitle" value="스케줄러 관리" />
-<%@ include file="/WEB-INF/views/common/header.jsp" %>
+<%@ include file="/WEB-INF/views/admin/header.jsp" %>
 
 <h2 class="page-title">스케줄러 관리</h2>
 
@@ -11,7 +11,7 @@
     <sec:authorize access="hasRole('ADMIN_UPPER')">
         <a href="${pageContext.request.contextPath}/admin/members" class="btn btn-secondary">회원 목록</a>
     </sec:authorize>
-    <a href="${pageContext.request.contextPath}/admin/schedule" class="btn btn-primary">스케줄러 설정</a>
+    <a href="${pageContext.request.contextPath}/admin/scheduler" class="btn btn-primary">스케줄러 설정</a>
     <sec:authorize access="hasRole('ADMIN_UPPER')">
         <a href="${pageContext.request.contextPath}/admin/setting" class="btn btn-secondary">기타 설정</a>
     </sec:authorize>
@@ -36,7 +36,7 @@
     <c:choose>
         <c:when test="${empty schedulerMap}">
             <tr>
-                <td colspan="4" class="empty-row">조회된 스케줄러가 없습니다.</td>
+                <td colspan="4">조회된 스케줄러가 없습니다.</td>
             </tr>
         </c:when>
         <c:otherwise>

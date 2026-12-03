@@ -1,7 +1,7 @@
 <%@ page contentType="text/html; charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <c:set var="pageTitle" value="로그인" />
-<%@ include file="/WEB-INF/views/common/header.jsp" %>
+<%@ include file="/WEB-INF/views/account/header.jsp" %>
 
 <div class="auth-page">
     <div class="auth-box">
@@ -40,4 +40,4 @@
 </div>
 
 <%@ include file="/WEB-INF/views/common/footer.jsp" %>
-<script src="${pageContext.request.contextPath}/resources/js/login.js"></script>
+<script src="${pageContext.request.contextPath}/resources/js/account_login.js"></script>

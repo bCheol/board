@@ -2,7 +2,7 @@
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
 <c:set var="pageTitle" value="설정 관리" />
-<%@ include file="/WEB-INF/views/common/header.jsp" %>
+<%@ include file="/WEB-INF/views/admin/header.jsp" %>
 
 <h2 class="page-title">설정 관리</h2>
 
@@ -30,7 +30,7 @@
     <c:choose>
         <c:when test="${empty settingList}">
             <tr>
-                <td colspan="4" class="empty-row">조회된 설정이 없습니다.</td>
+                <td colspan="4">조회된 설정이 없습니다.</td>
             </tr>
         </c:when>
         <c:otherwise>

@@ -1,0 +1,98 @@
+/** 레이아웃 */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", "Malgun Gothic", -apple-system, sans-serif;
+    background-color: #f4f6f8;
+    color: #2b2f36;
+}
+
+.wrap {
+    max-width: 1480px;
+    min-width: 1080px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+}
+
+.content {
+    background: #ffffff;
+    border: 1px solid #e2e6ea;
+    border-radius: 8px;
+    padding: 24px;
+}
+
+.page-title {
+    margin: 0 0 20px;
+    font-size: 20px;
+}
+
+/** 공통 헤더: 로고(게시판)와 로그인 상태 바를 같은 줄 양 끝에 배치 */
+.site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 0 16px;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 700;
+    color: #2b6cb0;
+    text-decoration: none;
+}
+
+/** 버튼 */
+.btn {
+    display: inline-block;
+    padding: 9px 18px;
+    border-radius: 6px;
+    font-size: 14px;
+    text-decoration: none;
+    border: 1px solid transparent;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: #2b6cb0;
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background: #245a92;
+}
+
+.btn-secondary {
+    background: #fff;
+    color: #55606b;
+    border-color: #d3d9e0;
+}
+
+.btn-secondary:hover {
+    background: #f4f6f8;
+}
+
+/** 로그인 상태 바 (헤더 오른쪽 끝) */
+.account-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+}
+
+.account-bar .btn {
+    padding: 6px 14px;
+    font-size: 13px;
+}
+
+.account-name {
+    color: #2b2f36;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.account-name:hover {
+    color: #2b6cb0;
+}

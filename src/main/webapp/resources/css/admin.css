@@ -1,0 +1,219 @@
+/** 관리자 페이지 상단 목록 탭 */
+.admin-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.text-muted {
+    color: #8a94a1;
+}
+
+/** 목록 상단 툴바 */
+.board-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.search-form {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.search-form select,
+.search-form input[type="text"] {
+    padding: 8px 10px;
+    border: 1px solid #d3d9e0;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.input-keyword {
+    width: 220px;
+}
+
+/** 목록 테이블 */
+.board-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.board-table th,
+.board-table td {
+    padding: 10px 8px;
+    text-align: center;
+    border-bottom: 1px solid #eceff2;
+}
+
+.board-table th {
+    background: #f8f9fb;
+    color: #55606b;
+    font-weight: 600;
+}
+
+/** 신고 목록 */
+.board-table-fixed {
+    table-layout: fixed;
+}
+
+.board-table td.cell-left {
+    text-align: left;
+}
+
+.board-title-cell {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/** 신고 목록에서 게시글 제목은 <button>(모달 트리거) */
+button.board-title-cell {
+    width: 100%;
+    padding: 0;
+    border: none;
+    background: none;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.reason-cell {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.reason-cell.reason-clip {
+    cursor: pointer;
+}
+
+.report-reason-full {
+    margin: 0 0 16px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    line-height: 1.6;
+}
+
+.board-modal-writer {
+    margin-right: auto;
+    align-self: center;
+    font-size: 13px;
+    color: #8a94a1;
+}
+
+/** 페이징 */
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    margin-top: 20px;
+}
+
+.page-link {
+    display: inline-block;
+    padding: 6px 12px;
+    border: 1px solid #e2e6ea;
+    border-radius: 6px;
+    color: #55606b;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.page-link.active {
+    background: #2b6cb0;
+    border-color: #2b6cb0;
+    color: #fff;
+}
+
+.page-link:hover:not(.active) {
+    background: #f4f6f8;
+}
+
+.button-row {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.btn-danger {
+    background: #e0554b;
+    color: #fff;
+}
+
+.btn-danger:hover {
+    background: #c8483f;
+}
+
+.board-form .form-row {
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.board-form label {
+    font-size: 13px;
+    color: #55606b;
+    font-weight: 600;
+}
+
+.board-form input[type="password"] {
+    padding: 10px 12px;
+    border: 1px solid #d3d9e0;
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: inherit;
+    width: 100%;
+}
+
+.field-hint {
+    font-size: 12px;
+    min-height: 16px;
+    display: inline-block;
+}
+
+.field-hint-ok {
+    color: #2f8a4e;
+}
+
+.field-hint-error {
+    color: #a12727;
+}
+
+/** 모달 */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(43, 47, 54, 0.45);
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.modal-box {
+    background: #fff;
+    border-radius: 8px;
+    padding: 24px;
+    width: 100%;
+    max-width: 380px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.modal-title {
+    margin: 0 0 16px;
+    font-size: 18px;
+}

@@ -2,7 +2,7 @@
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
 <c:set var="pageTitle" value="회원 관리" />
-<%@ include file="/WEB-INF/views/common/header.jsp" %>
+<%@ include file="/WEB-INF/views/admin/header.jsp" %>
 
 <h2 class="page-title">회원 관리</h2>
 
@@ -15,17 +15,17 @@
 
 <div class="board-toolbar">
     <form class="search-form" action="${pageContext.request.contextPath}/admin/members" method="get">
-        <select name="roleType" class="input-search-type">
+        <select name="roleType">
             <option value="" ${empty cond.roleType ? 'selected' : ''}>전체 유형</option>
             <option value="admin" ${cond.roleType == 'admin' ? 'selected' : ''}>관리자</option>
             <option value="user" ${cond.roleType == 'user' ? 'selected' : ''}>일반</option>
         </select>
-        <select name="existYn" class="input-search-type">
+        <select name="existYn">
             <option value="" ${empty cond.existYn ? 'selected' : ''}>전체 상태</option>
             <option value="1" ${cond.existYn == '1' ? 'selected' : ''}>가입</option>
             <option value="0" ${cond.existYn == '0' ? 'selected' : ''}>탈퇴</option>
         </select>
-        <select name="blockYn" class="input-search-type">
+        <select name="blockYn">
             <option value="" ${empty cond.blockYn ? 'selected' : ''}>전체 차단여부</option>
             <option value="1" ${cond.blockYn == '1' ? 'selected' : ''}>차단</option>
             <option value="0" ${cond.blockYn == '0' ? 'selected' : ''}>미차단</option>
@@ -62,7 +62,7 @@
     <c:choose>
         <c:when test="${empty members}">
             <tr>
-                <td colspan="8" class="empty-row">조회된 회원이 없습니다.</td>
+                <td colspan="8">조회된 회원이 없습니다.</td>
             </tr>
         </c:when>
         <c:otherwise>
@@ -150,7 +150,7 @@
             <p id="role-message"></p>
             <div class="form-row">
                 <label for="role-select">권한</label>
-                <select id="role-select" name="role" class="input-search-type">
+                <select id="role-select" name="role">
                     <option value="USER">일반</option>
                     <option value="ADMIN_LOWER">하위 관리자</option>
                     <option value="ADMIN_UPPER">상위 관리자</option>

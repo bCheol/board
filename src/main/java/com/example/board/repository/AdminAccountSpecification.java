@@ -14,7 +14,7 @@ public final class AdminAccountSpecification {
     }
 
     public static Specification<AccountEntity> roleLike(String role) {
-        String pattern = "%" + role;
+        String pattern = role + "%";
         return (root, query, cb) -> cb.like(root.get("role"), pattern);
     }
 

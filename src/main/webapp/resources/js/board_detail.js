@@ -77,21 +77,21 @@
                 body: "boardNum=" + encodeURIComponent(boardNum) +
                       "&reason=" + encodeURIComponent(reason)
             })
-                .then(function (res) { return res.json(); })
-                .then(function (data) {
-                    if (data.result) {
-                        alert("신고가 접수되었습니다.");
-                        closeModal();
-                    } else {
-                        errorEl.textContent = data.message || "신고 처리 중 오류가 발생했습니다.";
-                    }
-                })
-                .catch(function () {
-                    errorEl.textContent = "신고 처리 중 오류가 발생했습니다.";
-                })
-                .then(function () {
-                    submitBtn.disabled = false;
-                });
+            .then(function (res) { return res.json(); })
+            .then(function (data) {
+                if (data.result) {
+                    alert("신고가 접수되었습니다.");
+                    closeModal();
+                } else {
+                    errorEl.textContent = data.message || "신고 처리 중 오류가 발생했습니다.";
+                }
+            })
+            .catch(function () {
+                errorEl.textContent = "신고 처리 중 오류가 발생했습니다.";
+            })
+            .then(function () {
+                submitBtn.disabled = false;
+            });
         });
     }
 })();

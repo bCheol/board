@@ -1,0 +1,14 @@
+/** 에러 안내 박스: 화면 가운데 정렬 */
+.auth-page {
+    min-height: 55vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.auth-box {
+    width: 100%;
+    max-width: 360px;
+    margin: 40px auto;
+    text-align: center;
+}

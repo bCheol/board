@@ -2,7 +2,7 @@
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
 <c:set var="pageTitle" value="내 정보" />
-<%@ include file="/WEB-INF/views/common/header.jsp" %>
+<%@ include file="/WEB-INF/views/account/header.jsp" %>
 
 <c:if test="${not empty message}">
     <div class="alert alert-info"><c:out value="${message}"/></div>
@@ -76,7 +76,7 @@
                         <input type="text" id="edit-value" name="value">
                         <button type="button" id="edit-check-nickname-btn" class="btn btn-secondary" style="display:none;">중복확인</button>
                     </div>
-                    <span id="edit-value-error" class="field-hint field-hint-error"></span>
+                    <span id="edit-value-info"></span>
                 </div>
                 <div id="edit-password-rows" style="display:none;">
                     <div class="form-row">
@@ -130,4 +130,4 @@
     </div>
 
 <%@ include file="/WEB-INF/views/common/footer.jsp" %>
-<script src="${pageContext.request.contextPath}/resources/js/mypage.js"></script>
+<script src="${pageContext.request.contextPath}/resources/js/account_mypage.js"></script>

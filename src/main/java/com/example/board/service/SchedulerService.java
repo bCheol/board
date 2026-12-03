@@ -17,14 +17,15 @@ public class SchedulerService {
     private final BoardService boardService;
     private ScheduledFuture<?> scheduledTask;
 
-    public void startScheduler() {
+    public synchronized void startScheduler() {
         if (scheduledTask == null || scheduledTask.isCancelled()) {
             scheduledTask = taskScheduler.scheduleAtFixedRate(()->boardService.cacheWriteAndUpdate("update", null), Duration.ofSeconds(60));
         }
     }
 
-    public void stopScheduler() {
+    public synchronized void stopScheduler() {
         if (scheduledTask != null) {
+            scheduledTask = null;
             scheduledTask.cancel(false);
             cacheManager.getCache("ltBoardList").clear();
         }

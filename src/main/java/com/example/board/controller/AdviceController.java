@@ -1,4 +1,4 @@
-package com.example.board.config;
+package com.example.board.controller;
 
 
 import lombok.extern.slf4j.Slf4j;
@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 
 @Slf4j
 @ControllerAdvice(basePackages = "com.example.board")
-public class ExceptionAdvice {
+public class AdviceController {
 
     @ExceptionHandler(Exception.class)
     public String exceptionHandler(Exception e) {

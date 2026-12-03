@@ -3,7 +3,7 @@
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
 <c:set var="pageTitle" value="게시판 목록" />
-<%@ include file="/WEB-INF/views/common/header.jsp" %>
+<%@ include file="/WEB-INF/views/board/header.jsp" %>
 
 <c:if test="${not empty message}">
     <div class="alert alert-info"><c:out value="${message}"/></div>
@@ -11,11 +11,11 @@
 
 <div class="board-toolbar">
     <form class="search-form" action="${pageContext.request.contextPath}/" method="get">
-        <select name="sort" class="input-sort">
+        <select name="sort">
             <option value="latest" ${cond.sort == 'latest' ? 'selected' : ''}>최신순</option>
             <option value="view" ${cond.sort == 'view' ? 'selected' : ''}>조회수순</option>
         </select>
-        <select name="searchType" class="input-search-type">
+        <select name="searchType">
             <option value="all" ${cond.searchType == 'all' ? 'selected' : ''}>제목+내용</option>
             <option value="title" ${cond.searchType == 'title' ? 'selected' : ''}>제목</option>
             <option value="contents" ${cond.searchType == 'contents' ? 'selected' : ''}>내용</option>
@@ -47,7 +47,7 @@
     <c:choose>
         <c:when test="${empty boards}">
             <tr>
-                <td colspan="4" class="empty-row">등록된 게시글이 없습니다.</td>
+                <td colspan="4">등록된 게시글이 없습니다.</td>
             </tr>
         </c:when>
         <c:otherwise>

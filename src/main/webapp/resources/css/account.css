@@ -1,36 +1,64 @@
-/** 로그인 기능 전용 스타일. board.css(게시판)와 분리해서 관리한다. */
-
-/** 공통 헤더: 로고(게시판)와 로그인 상태 바를 같은 줄 양 끝에 배치 (board.css의 .site-header를 덮어씀) */
-.site-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-/** 로그인 상태 바 (헤더 오른쪽 끝) */
-.account-bar {
-    display: flex;
-    align-items: center;
-    gap: 10px;
+/** 알림 메시지 */
+.alert {
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin-bottom: 16px;
     font-size: 14px;
 }
 
-.account-bar .btn {
-    padding: 6px 14px;
+.alert-info {
+    background: #eaf3fc;
+    color: #205a90;
+    border: 1px solid #cfe3f7;
+}
+
+.alert-error {
+    background: #fdecec;
+    color: #a12727;
+    border: 1px solid #f6c8c8;
+}
+
+/** 버튼 */
+.btn-danger {
+    background: #e0554b;
+    color: #fff;
+}
+
+.btn-danger:hover {
+    background: #c8483f;
+}
+
+.button-row {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+/** 폼 */
+.board-form .form-row {
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.board-form label {
     font-size: 13px;
-}
-
-.account-name {
-    color: #2b2f36;
+    color: #55606b;
     font-weight: 600;
-    text-decoration: none;
 }
 
-.account-name:hover {
-    color: #2b6cb0;
+.board-form input[type="text"],
+.board-form input[type="password"] {
+    padding: 10px 12px;
+    border: 1px solid #d3d9e0;
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: inherit;
+    width: 100%;
 }
 
-/** 로그인/회원가입/아이디,비밀번호 찾기 공통 박스: 화면 가운데 정렬 */
+/** 로그인/회원가입/아이디,비밀번호 찾기 가운데 정렬 */
 .auth-page {
     min-height: 55vh;
     display: flex;
@@ -51,17 +79,6 @@
 
 .auth-form {
     text-align: left;
-}
-
-/** board.css는 input[type="text"]만 스타일링하므로, 비밀번호 입력칸도 동일하게 맞춰준다
-   (board.css는 건드리지 않고 board-form을 재사용하는 계정 폼에서만 보정) */
-.board-form input[type="password"] {
-    padding: 10px 12px;
-    border: 1px solid #d3d9e0;
-    border-radius: 6px;
-    font-size: 14px;
-    font-family: inherit;
-    width: 100%;
 }
 
 .auth-submit {
@@ -162,7 +179,7 @@
     flex-shrink: 0;
 }
 
-/** 회원정보 수정 모달 */
+/** 회원정보 수정 / 회원 탈퇴 모달 */
 .modal-overlay {
     display: none;
     position: fixed;

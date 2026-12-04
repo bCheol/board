@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.util.Map;
-import java.util.concurrent.ExecutorService;
+import java.util.concurrent.ThreadPoolExecutor;
 
 @Slf4j
 @Controller
@@ -23,8 +23,8 @@ import java.util.concurrent.ExecutorService;
 public class BoardController {
 
     private final BoardService boardService;
-    private final ExecutorService threadPool;
     private final SchedulerService schedulerService;
+    private final ThreadPoolExecutor cacheThread;
 
     @GetMapping({"", "/"})
     public String list(@ModelAttribute BoardSearchCondition cond, Model model) {
@@ -62,14 +62,10 @@ public class BoardController {
 
         board.setViewCount(board.getViewCount() + 1);
         model.addAttribute("board", board);
-
-        threadPool.execute(new Runnable() {
-            @Override
-            public void run() {
-                boardService.increaseViewCount(boardNum);
-                if (schedulerService.runningScheduler())
-                    boardService.cacheViewCount(boardNum);
-            }
+        cacheThread.execute(() -> {
+            boardService.increaseViewCount(boardNum);
+            if (schedulerService.runningScheduler())
+                boardService.cacheHandler("viewCount", boardNum);
         });
         return "board/detail";
     }
@@ -107,7 +103,7 @@ public class BoardController {
         try {
             boardNum = boardService.write(title, contents, accountUserDetails.getUsername());
             if (schedulerService.runningScheduler())
-                boardService.cacheWriteAndUpdate("write",Map.of("boardNum", boardNum, "title", title, "nickName", accountUserDetails.getNickName()));
+                cacheThread.execute(() -> boardService.cacheHandler("write",Map.of("boardNum", boardNum, "title", title, "nickName", accountUserDetails.getNickName())));
         } catch (Exception e) {
             log.error("/board/write", e);
             ra.addFlashAttribute("message", "등록에 실패했습니다.");
@@ -166,12 +162,12 @@ public class BoardController {
             return "redirect:/board/edit/"+boardNum;
         }
 
-        int success = 0;
+        int success;
         try {
             success = boardService.update(boardNum, accountUserDetails.getUsername(), title, contents);
             if (success == 1) {
                 if (schedulerService.runningScheduler())
-                    boardService.cacheModifyAndDelete("modify", Map.of("boardNum", boardNum, "title", title));
+                    cacheThread.execute(() -> boardService.cacheHandler("modify", Map.of("boardNum", boardNum, "title", title)));
             }
         } catch (Exception e) {
             log.error("/board/edit/{boardNum}/update", e);
@@ -208,12 +204,12 @@ public class BoardController {
             return "redirect:/account/login";
         }
 
-        int success = 0;
+        int success;
         try {
             success = boardService.delete(boardNum, accountUserDetails.getUsername());
             if (success == 1) {
                 if (schedulerService.runningScheduler())
-                    boardService.cacheModifyAndDelete("delete", (Integer) boardNum);
+                    cacheThread.execute(() -> boardService.cacheHandler("delete", boardNum));
             }
         } catch (Exception e) {
             log.error("/board/delete/{boardNum}", e);

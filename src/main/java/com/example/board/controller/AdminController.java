@@ -13,6 +13,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ThreadPoolExecutor;
 
 @Controller
 @RequestMapping("/admin")
@@ -22,8 +23,9 @@ public class AdminController {
     private final AdminService adminService;
     private final AccountService accountService;
     private final ReportService reportService;
-    private final SchedulerService schedulerService;
     private final BoardService boardService;
+    private final SchedulerService schedulerService;
+    private final ThreadPoolExecutor cacheThread;
 
     /** 글 신고 목록 */
     @GetMapping("/reports")
@@ -51,7 +53,7 @@ public class AdminController {
         String serviceResult = reportService.processReport(num, result, accountUserDetails.getUsername());
         if (serviceResult == null) {
             if (schedulerService.runningScheduler())
-                boardService.cacheWriteAndUpdate("update", null);
+                cacheThread.execute(() -> boardService.cacheHandler("delete", reportService.getBoardNum(num)));
             return new ResponseResult(true, "신고를 처리했습니다.");
         } else {
             return new ResponseResult(false, serviceResult);

@@ -3,7 +3,6 @@ package com.example.board.config;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-import java.util.concurrent.ExecutorService;
 import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
@@ -11,13 +10,13 @@ import java.util.concurrent.TimeUnit;
 @Configuration
 public class ThreadPoolConfig {
 
-    @Bean(destroyMethod = "shutdown")
-    public ExecutorService threadPool() {
+    @Bean(name = "cacheThread")
+    public ThreadPoolExecutor threadPoolExecutor() {
         return new ThreadPoolExecutor(
-                5,
-                5,
+                1,
+                1,
                 60L, TimeUnit.SECONDS,
-                new LinkedBlockingQueue<>(3000)
+                new LinkedBlockingQueue<>(1500)
         );
     }
 

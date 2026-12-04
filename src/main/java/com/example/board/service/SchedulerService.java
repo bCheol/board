@@ -7,32 +7,35 @@ import org.springframework.stereotype.Service;
 
 import java.time.Duration;
 import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.ThreadPoolExecutor;
 
 @Service
 @RequiredArgsConstructor
 public class SchedulerService {
 
+    private ScheduledFuture<?> scheduledFuture;
     private final ThreadPoolTaskScheduler taskScheduler;
-    private final CacheManager cacheManager;
     private final BoardService boardService;
-    private ScheduledFuture<?> scheduledTask;
+    private final CacheManager cacheManager;
+    private final ThreadPoolExecutor cacheThread;
 
     public synchronized void startScheduler() {
-        if (scheduledTask == null || scheduledTask.isCancelled()) {
-            scheduledTask = taskScheduler.scheduleAtFixedRate(()->boardService.cacheWriteAndUpdate("update", null), Duration.ofSeconds(60));
+        if (scheduledFuture == null) {
+            scheduledFuture = taskScheduler.scheduleAtFixedRate(() -> boardService.cacheHandler("reload", null), Duration.ofSeconds(60));
         }
     }
 
     public synchronized void stopScheduler() {
-        if (scheduledTask != null) {
-            scheduledTask = null;
-            scheduledTask.cancel(false);
+        if (scheduledFuture != null) {
+            scheduledFuture.cancel(false);
+            scheduledFuture = null;
+            cacheThread.getQueue().clear();
             cacheManager.getCache("ltBoardList").clear();
         }
     }
 
     public boolean runningScheduler() {
-        if (scheduledTask == null || scheduledTask.isCancelled()) {
+        if (scheduledFuture == null || scheduledFuture.isDone()) {
             return false;
         }
         return true;

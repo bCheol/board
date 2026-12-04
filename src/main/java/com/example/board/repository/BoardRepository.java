@@ -16,6 +16,6 @@ public interface BoardRepository extends JpaRepository<BoardEntity, Integer>, Jp
     @Query("Update BoardEntity b Set b.viewCount = b.viewCount + 1 Where b.num = :boardNum")
     void increaseViewCount(int boardNum);
     List<BoardEntity> findTop45ByBlockNotOrderByCreateTmDescNumDesc(int block);
-    long countByBlockNot(int block);
+    Long countByBlockNot(int block);
 
 }

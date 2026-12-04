@@ -123,28 +123,56 @@ import java.util.concurrent.CopyOnWriteArrayList;
         return boardEntity.getAccountId().equals(accountId);
     }
 
-    public void cacheViewCount(Integer value) {
+    public synchronized void cacheHandler(String type, Object value) {
+
         CaffeineCache cache = (CaffeineCache) cacheManager.getCache("ltBoardList");
 
-        cache.getNativeCache().asMap().compute("data", (data, old) -> {
-            List<BoardEntity> list = (List<BoardEntity>) old;
-            for (BoardEntity board : list) {
-                if (board.getNum().equals(value)) {
-                    board.setViewCount(board.getViewCount() + 1);
-                    break;
-                }
+        if ("reload".equals(type)) {
+
+            List<BoardEntity> list;
+            Long totalCount;
+            try {
+                list = boardRepository.findTop45ByBlockNotOrderByCreateTmDescNumDesc(1);
+                totalCount = boardRepository.countByBlockNot(1);
+            } catch (Exception e) {
+                log.error("cacheHandler() reload", e);
+                return;
             }
-            return list;
-        });
-    }
+            cache.getNativeCache().put("data", new CopyOnWriteArrayList<>(list));
+            cache.getNativeCache().put("totalCount", totalCount);
+        } else if ("viewCount".equals(type)) {
 
-    public void cacheModifyAndDelete(String type, Object value) {
-        CaffeineCache cache = (CaffeineCache) cacheManager.getCache("ltBoardList");
+            cache.getNativeCache().asMap().computeIfPresent("data", (key, old) -> {
+                List<BoardEntity> list = (List<BoardEntity>) old;
+                for (BoardEntity board : list) {
+                    if (board.getNum().equals(value)) {
+                        board.setViewCount(board.getViewCount() + 1);
+                        break;
+                    }
+                }
+                return list;
+            });
+        } else if ("write".equals(type)) {
 
-        if ("modify".equals(type)) {
+            Map<String, Object> map = (Map<String, Object>) value;
+            BoardEntity boardEntity = new BoardEntity();
+            boardEntity.setNum((Integer) map.get("boardNum"));
+            boardEntity.setTitle((String) map.get("title"));
+            boardEntity.setTempWriter((String) map.get("nickName"));
+            boardEntity.setCreateTm(LocalDateTime.now());
+            boardEntity.setViewCount(0);
+
+            cache.getNativeCache().asMap().computeIfPresent("data", (key, old) -> {
+                List<BoardEntity> list = (List<BoardEntity>) old;
+                list.add(0, boardEntity);
+                return list;
+            });
+            cache.getNativeCache().asMap().computeIfPresent("totalCount", (key, old) -> (Long) old + 1);
+        } else if ("modify".equals(type)) {
+
             Map<String, Object> map = (Map<String, Object>) value;
 
-            cache.getNativeCache().asMap().compute("data", (data, old) -> {
+            cache.getNativeCache().asMap().computeIfPresent("data", (key, old) -> {
                 List<BoardEntity> list = (List<BoardEntity>) old;
                 for (BoardEntity board : list) {
                     if (board.getNum().equals(map.get("boardNum"))) {
@@ -155,55 +183,12 @@ import java.util.concurrent.CopyOnWriteArrayList;
                 return list;
             });
         } else if ("delete".equals(type)) {
+
             List<BoardEntity> data = (List<BoardEntity>) cache.getNativeCache().getIfPresent("data");
             boolean result = data.stream().anyMatch(board -> Objects.equals(value, board.getNum()));
             if (result)
-                this.cacheWriteAndUpdate("update", null);;
+                cacheHandler("reload", null);
         }
     }
 
-    public void cacheWriteAndUpdate(String type, Object value) {
-
-        CaffeineCache cache = (CaffeineCache) cacheManager.getCache("ltBoardList");
-
-        if ("write".equals(type)) {
-            Map<String, Object> map = (Map<String, Object>) value;
-            BoardEntity boardEntity = new BoardEntity();
-            boardEntity.setNum((Integer) map.get("boardNum"));
-            boardEntity.setTitle((String) map.get("title"));
-            boardEntity.setTempWriter((String) map.get("nickName"));
-            boardEntity.setCreateTm(LocalDateTime.now());
-            boardEntity.setViewCount(0);
-
-            final boolean[] exists = new boolean[1];
-
-            cache.getNativeCache().asMap().compute("data", (data, oldList) -> {
-                List<BoardEntity> list = (List<BoardEntity>) oldList;
-                exists[0] = list.stream().anyMatch(board -> boardEntity.getNum().equals(board.getNum()));
-                if (!exists[0])
-                    list.add(0, boardEntity);
-
-                return list;
-            });
-
-            if (!exists[0]) {
-                cache.getNativeCache().asMap().compute("totalCount", (totalCount, oldCount) ->
-                        (Long) oldCount + 1
-                );
-            }
-        } else if ("update".equals(type)) {
-
-            List<BoardEntity> list;
-            Long totalCount;
-            try {
-                list = boardRepository.findTop45ByBlockNotOrderByCreateTmDescNumDesc(1);
-                totalCount = boardRepository.countByBlockNot(1);
-            } catch (Exception e) {
-                log.error("cacheWriteAndUpdate() update", e);
-                return;
-            }
-            cache.getNativeCache().asMap().compute("data", (data, oldList) -> new CopyOnWriteArrayList<>(list));
-            cache.getNativeCache().asMap().compute("totalCount", (count, oldCount) -> totalCount);
-        }
-    }
 }

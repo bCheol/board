@@ -156,6 +156,12 @@ public class ReportService {
         return null;
     }
 
+    public int getBoardNum(int num) {
+
+        ReportBoardEntity reportBoardEntity = reportBoardRepository.findById(num).orElse(null);
+        return reportBoardEntity.getBoardNum();
+    }
+
     public void changeAccountWarning(String type, String accountId) {
 
         AccountEntity accountEntity = accountRepository.findByAccountIdAndExist(accountId, 1);
